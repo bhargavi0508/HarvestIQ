@@ -254,11 +254,16 @@ Client responses will be recorded in the decision log and incorporated where the
 
 ## 14. Client Review and Approval
 
-**Approval status:** Pending.  
-**Client feedback received:** 26 December 2026.  
-**Revision requested:** Matching rule, blank commission default, separate Powder reporting, and explicit row counts.  
-**Revised document submission:** Pending.  
+**Approval Status:** Approved for first data slice only.
 
-The revised document will be shared with the client together with a repository link and a short summary. Any further requested changes will be documented and incorporated.
+**Client Feedback Date:** 26 December 2026.
 
-**Build restriction:** No build work beyond the first data slice will proceed until written client approval or written permission to proceed is received.
+**Approval Basis:** The client approved the revised design summary covering Patti–Sale matching, blank commission default of 3%, separate Powder reporting, and source row accounting.
+
+**Review Limitation:** The client reviewed the summary and repository link, but has not independently confirmed the full document contents.
+
+**Approved Scope:** Development of the first data slice only.
+
+**Next Review:** Submit the first-slice output to the client for review.
+
+**Build Restriction:** No development beyond the first data slice will proceed until the client reviews its output and provides further written approval.
