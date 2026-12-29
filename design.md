@@ -105,3 +105,17 @@ The design document will be shared with the client for review and approval.
 Any changes requested by the client will be documented and incorporated into the design.
 
 Development beyond the first data slice will remain paused until written client approval is received.
+
+
+## 8. Team Responsibilities and Ownership
+
+| Module | Owner |
+|--------|-------|
+| Loading | To be assigned |
+| Validation | To be assigned |
+| Market Data | To be assigned |
+| Dashboard | To be assigned |
+
+**Action Item:** During the next team meeting, please
+assign one team member to each module and update the
+Owner column with their name.
