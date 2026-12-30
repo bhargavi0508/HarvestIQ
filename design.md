@@ -221,6 +221,7 @@ Testing will include:
 | 26 Dec 2026 | Report matched, unmatched, and excluded source-row counts, with all source rows accounted for. | Client instruction from Snehal Kulkarni. Reproduce preliminary counts in the first-slice pipeline and reconcile to source totals. |
 | 30 Dec 2026 | Separate staff and partners-only access to outstanding information. Staff may see only the overall outstanding amount; no trader names, codes, or individual balances. Authorised partners may see trader-wise dues and the dates from which amounts have been pending. | Confirmed by Snehal Kulkarni. Enforce this access rule in the design, data views, dashboard, and any reports or exports. |
 | 30 Dec 2026 | A missing payment date must remain marked as missing and must not be estimated. If the pending-since date cannot be established from a recorded payment date, show it as unknown rather than inferring a date. | Confirmed by Snehal Kulkarni. Preserve the missing value, flag the affected record, and exclude it from any date-based ageing calculation that requires the missing date; do not impute or estimate a date. |
+| 30 Dec 2026 | Approved monthly trader statements for Release 1.0. Arrivals by Village and Month is the only item moved out. | Written approval from Snehal Kulkarni. Staff see aggregate outstanding only; authorised partners can see trader-wise dues and pending-since dates. Six-page findings report and data quality note remain unchanged. |
 
 ## 12. Open Clarifications and Dependencies
 
