@@ -289,3 +289,18 @@ The team will assign **one named owner for each workstream** at the next team me
 **Next review:** Submit the first-slice output to the client for review.
 
 **Build restriction:** No development beyond the first data slice will proceed until the client reviews its output and provides further written approval or written permission to proceed.
+
+
+
+## 16. Team Responsibilities and Ownership
+
+| Module | Owner |
+|--------|-------|
+| Loading | To be assigned |
+| Validation | To be assigned |
+| Market Data | To be assigned |
+| Dashboard | To be assigned |
+
+**Action Item:** During the next team meeting, please
+assign one team member to each module and update the
+Owner column with their name.
