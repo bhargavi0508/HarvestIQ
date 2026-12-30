@@ -92,7 +92,9 @@ DuckDB will be used for analytical storage and SQL transformations. Parquet will
 | `fact_market_daily` | Loaded from the selected Agmarknet-based source with date, market, commodity, variety/grade reference, minimum, maximum, modal price, arrivals, and source lineage. |
 | `bridge_patti_sale` | Stores the Patti-to-Sale pair, match method (`exact_key` or `oldest_unmatched_patti`), and both source-row references. A Patti row cannot be reused. |
 | `measure_commission_hamali` | Stores reusable commission and Hamali measures by pack, grade, and month, using confirmed rules. |
-| `measure_payments_outstanding` | Stores payment timing, month-end trader outstanding, and early-payment interest measures. |
+| `measure_payments_outstanding` | Stores payment timing, month-end trader outstanding, and early-payment interest measures. Access to trader-level records is restricted by role. |
+| `staff_outstanding_summary` | A staff-facing summary view containing only the overall outstanding amount; it excludes trader names, trader codes, and individual balances. |
+| `partners_trader_outstanding_view` | A partners-only view showing trader-wise dues and the dates from which amounts have been pending. Access is limited to authorised partners. |
 | `validation_results` | Records each validation check, pass/fail result, affected row count, and processing run. |
 
 Exact columns, keys, and relationships will be finalised after source profiling. Each measure will be defined once in documented SQL and reused by the dashboard and reports.
@@ -160,23 +162,35 @@ Validation checks will run during every loading process. A failed mandatory chec
 - **Market-data checks:** Verify positive prices and minimum ≤ modal ≤ maximum; record missing days and market-name mappings.
 - **Matching checks:** Confirm that exact matches use the four agreed fields, FIFO fallback uses the oldest unmatched Patti, and no Patti is reused.
 - **Row reconciliation:** Reconcile every source file's original row count to matched, unmatched, other retained, and excluded row dispositions.
-- **Privacy checks:** Ensure farmer names and mobile numbers do not appear in dashboards, reports, logs, screenshots, or the repository. Use farmer codes in analytical outputs.
+- **Privacy and access checks:** Ensure farmer names and mobile numbers do not appear in dashboards, reports, logs, screenshots, or the repository. Use farmer codes in analytical outputs. Enforce the trader-outstanding access split: staff can see only the overall outstanding amount, while trader-wise dues and pending-since dates are visible only to authorised partners. Staff-facing outputs must not contain trader names, trader codes, or individual balances.
 
 A separate data quality note will list each issue, its handling, and the number of affected rows.
 
 ## 9. Dashboard and Reports
 
-The Streamlit dashboard is intended for the partners' end-of-auction-day review and will show:
+The Streamlit dashboard and related views will enforce separate staff and partner access as confirmed by the client.
+
+### 9.1 Staff dashboard
+
+The staff-facing dashboard will show **only the overall outstanding amount**. It must not show trader names, trader codes, or individual trader balances. No drill-down, filter, export, tooltip, or report available to staff may reveal which trader owes a particular amount.
+
+The staff dashboard will also show approved operational measures:
 
 - Auction price against the applicable Kolhapur yard reference price for eligible non-Powder lots.
 - Powder transactions separately, without comparison to other lots.
 - Commission and Hamali by pack, grade, and month.
-- Payment timing, trader-wise outstanding, and early-payment interest cost.
+- Overall payment and outstanding summary, without trader-level detail.
 - Arrivals by village and month where data supports the measure.
 - Public market prices and arrivals, including recorded gaps.
 - Data quality indicators and row-reconciliation summaries.
 
-Release 1.0 also includes a findings report of no more than six pages, with every finding traceable to a table, and a separate data quality note. The existing Daily Auction Register is a reference format; any additional digital/exportable version will be confirmed with the client. The dashboard should open in under five seconds on an ordinary laptop and remain usable on a phone screen.
+### 9.2 Partners-only outstanding view
+
+An access-restricted partners-only view will show trader-wise dues and the dates from which amounts have been pending. It may include the trader name or code, outstanding balance, and oldest pending date needed for partner review. Only authorised partners may access this view. Staff must not be able to open, query, export, or otherwise retrieve its trader-level information.
+
+### 9.3 Reports and performance
+
+Release 1.0 also includes a findings report of no more than six pages, with every finding traceable to a table, and a separate data quality note. Any report containing trader-wise outstanding details must follow the same partners-only access restriction; staff-facing reports must contain only the overall outstanding amount. The existing Daily Auction Register is a reference format; any additional digital/exportable version will be confirmed with the client. The staff dashboard should open in under five seconds on an ordinary laptop and remain usable on a phone screen.
 
 ## 10. Technology, Reproducibility, and Testing
 
@@ -194,7 +208,8 @@ Testing will include:
 6. Test validation rules and business measures.
 7. Rebuild on a clean machine and verify consistent outputs.
 8. Confirm that farmer names and mobile numbers do not appear outside protected raw data.
-9. Conduct the client walkthrough against BRD acceptance requirements.
+9. Test the access split: staff can see only the overall outstanding amount and cannot retrieve trader names, codes, or individual balances; authorised partners can view trader-wise dues and pending-since dates.
+10. Conduct the client walkthrough against BRD acceptance requirements.
 
 ## 11. Decision Log
 
@@ -204,6 +219,7 @@ Testing will include:
 | 26 Dec 2026 | Apply 3% commission when the commission field is blank. | Client instruction from Snehal Kulkarni. Apply to blank commission fields and retain this rule in the processing log. |
 | 26 Dec 2026 | Show Powder separately and do not compare Powder with other lots. | Client instruction from Snehal Kulkarni. Exclude Powder from the like-for-like grade comparison. |
 | 26 Dec 2026 | Report matched, unmatched, and excluded source-row counts, with all source rows accounted for. | Client instruction from Snehal Kulkarni. Reproduce preliminary counts in the first-slice pipeline and reconcile to source totals. |
+| 30 Dec 2026 | Separate staff and partners-only access to outstanding information. Staff may see only the overall outstanding amount; no trader names, codes, or individual balances. Authorised partners may see trader-wise dues and the dates from which amounts have been pending. | Confirmed by Snehal Kulkarni. Enforce this access rule in the design, data views, dashboard, and any reports or exports. |
 
 ## 12. Open Clarifications and Dependencies
 
@@ -240,9 +256,9 @@ Client responses will be recorded in the decision log and incorporated where the
 **Risk:** Missing market dates or inconsistent market names may affect price comparisons.  
 **Mitigation:** Record source details, market mappings, and missing days. Document any supplementary source used.
 
-### 13.5 Data Privacy
-**Risk:** Farmer names or mobile numbers could be exposed through reports, logs, or repository files.  
-**Mitigation:** Keep raw files protected and use farmer codes in all analytical outputs.
+### 13.5 Data Privacy and Role-Based Access
+**Risk:** Farmer personal data or trader-level outstanding information could be exposed to unauthorised users.  
+**Mitigation:** Keep raw files protected, use farmer codes in analytical outputs, and enforce the client-confirmed access split. Staff see only the overall outstanding amount; trader-wise dues and pending-since dates are restricted to authorised partners. Apply the same restriction to dashboard views, reports, downloads, and exports.
 
 ### 13.6 Calculation and Matching Errors
 **Risk:** Incorrect unit conversions, matching, or formulas may affect commission, outstanding, interest, and price analysis.  
@@ -252,18 +268,22 @@ Client responses will be recorded in the decision log and incorporated where the
 **Risk:** Delayed approval may affect the development schedule.  
 **Mitigation:** Submit the revised design promptly and restrict development to the first data slice until written approval or written permission to proceed is received.
 
-## 14. Client Review and Approval
+## 14. Workstream Ownership
 
-**Approval Status:** Approved for first data slice only.
+The team will assign **one named owner for each workstream** at the next team meeting. The team should fill in one name per row and keep the ownership table updated if responsibilities change. Until the meeting, owners remain unassigned.
 
-**Client Feedback Date:** 26 December 2026.
+| Workstream | Responsibilities | Owner |
+|---|---|---|
+| Loading | Load the approved first-slice client records, preserve source files, and maintain source-row lineage. | To be assigned |
+| Validation | Implement and run data-quality checks, row-disposition tracking, and source-row reconciliation. | To be assigned |
+| Market data | Retrieve and document Agmarknet data, source details, market mapping, and missing dates for the first slice. | To be assigned |
+| Dashboard | Prepare the first-slice dashboard or reporting view for approved measures, showing Powder separately. | To be assigned |
 
-**Approval Basis:** The client approved the revised design summary covering Patti–Sale matching, blank commission default of 3%, separate Powder reporting, and source row accounting.
+## 15. Client Review and Approval
 
-**Review Limitation:** The client reviewed the summary and repository link, but has not independently confirmed the full document contents.
+**Approval status:** Approved for the first data slice only.  
+**Client approval received:** 26 December 2026.  
+**Approval basis:** Snehal Kulkarni approved the revised design summary covering Patti-to-Sale matching, the 3% default for blank commission, separate Powder reporting, and source-row accounting. The client noted that approval was based on the summary and did not independently confirm the full document contents.  
+**Next review:** Submit the first-slice output to the client for review.
 
-**Approved Scope:** Development of the first data slice only.
-
-**Next Review:** Submit the first-slice output to the client for review.
-
-**Build Restriction:** No development beyond the first data slice will proceed until the client reviews its output and provides further written approval.
+**Build restriction:** No development beyond the first data slice will proceed until the client reviews its output and provides further written approval or written permission to proceed.
