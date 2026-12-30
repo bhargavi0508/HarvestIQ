@@ -5,7 +5,7 @@
 **Release:** 1.0  
 **Status:** Revised draft for client review  
 **Prepared by:** HarvestIQ Project Team  
-**Revision date:** 26 December 2026  
+**Revision date:** 30 December 2026  
 
 ---
 
@@ -220,6 +220,7 @@ Testing will include:
 | 26 Dec 2026 | Show Powder separately and do not compare Powder with other lots. | Client instruction from Snehal Kulkarni. Exclude Powder from the like-for-like grade comparison. |
 | 26 Dec 2026 | Report matched, unmatched, and excluded source-row counts, with all source rows accounted for. | Client instruction from Snehal Kulkarni. Reproduce preliminary counts in the first-slice pipeline and reconcile to source totals. |
 | 30 Dec 2026 | Separate staff and partners-only access to outstanding information. Staff may see only the overall outstanding amount; no trader names, codes, or individual balances. Authorised partners may see trader-wise dues and the dates from which amounts have been pending. | Confirmed by Snehal Kulkarni. Enforce this access rule in the design, data views, dashboard, and any reports or exports. |
+| 30 Dec 2026 | A missing payment date must remain marked as missing and must not be estimated. If the pending-since date cannot be established from a recorded payment date, show it as unknown rather than inferring a date. | Confirmed by Snehal Kulkarni. Preserve the missing value, flag the affected record, and exclude it from any date-based ageing calculation that requires the missing date; do not impute or estimate a date. |
 
 ## 12. Open Clarifications and Dependencies
 
@@ -227,7 +228,7 @@ The following matters remain open and must not be guessed:
 
 - Interpretation of nonblank numeric commission entries where the format is ambiguous.
 - Hamali charge basis for unclear entries and blank Hamali handling.
-- Meaning of `PAY_DATE` for each transaction type and treatment of missing payment dates.
+- Meaning of `PAY_DATE` for each transaction type remains to be confirmed. A missing payment date must remain marked as missing and must not be estimated; any pending-since date that cannot be established from recorded data must be shown as unknown.
 - Approved mappings for variety, pack, and grade aliases.
 - Identification and linking of own-sale transactions.
 - Handling of missing party codes.
