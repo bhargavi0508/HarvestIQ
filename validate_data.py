@@ -19,31 +19,23 @@ REPORT_DIR = BASE_DIR / "reports"
 
 
 # ==========================================
-# 2. LOAD VALIDATION RULES
+# 2. EXPECTED MONTHLY FILES
 # ==========================================
 
-if not RULES_FILE.exists():
-    print("ERROR: validation_rules.csv not found.")
-    sys.exit(1)
-
-rules = pd.read_csv(
-    RULES_FILE,
-    dtype=str,
-    keep_default_na=False
-)
-
-if "column" not in rules.columns:
-    print("ERROR: column field missing in rules file.")
-    sys.exit(1)
-
-EXPECTED_COLUMNS = rules["column"].str.strip().tolist()
-
-print("Validation rules loaded:", len(EXPECTED_COLUMNS))
-
-
-# ==========================================
-# 3. APPROVED VALUES AND DATE FORMATS
-# ==========================================
+EXPECTED_FILES = [
+    "PGA_gul_2025_12.csv",
+    "PGA_gul_2026_01.csv",
+    "PGA_gul_2026_02.csv",
+    "PGA_gul_2026_03.csv",
+    "PGA_gul_2026_04.csv",
+    "PGA_gul_2026_05.csv",
+    "PGA_gul_2026_06.csv",
+    "PGA_gul_2026_07.csv",
+    "PGA_gul_2026_08.csv",
+    "PGA_gul_2026_09.csv",
+    "PGA_gul_2026_10.csv",
+    "PGA_gul_2026_11.csv"
+]
 
 SOURCE_START = date(2025, 12, 1)
 SOURCE_END = date(2026, 11, 30)
@@ -68,6 +60,39 @@ DATE_FORMATS = [
     "%d/%m/%y"
 ]
 
+# Detect both TEST and DEMO markers
+TEST_DEMO_PATTERN = re.compile(
+    r"\b(?:TEST|DEMO)\b",
+    re.IGNORECASE
+)
+
+
+# ==========================================
+# 3. LOAD VALIDATION RULES
+# ==========================================
+
+if not RULES_FILE.exists():
+    print("ERROR: validation_rules.csv not found.")
+    sys.exit(1)
+
+rules = pd.read_csv(
+    RULES_FILE,
+    dtype=str,
+    keep_default_na=False
+)
+
+if "column" not in rules.columns:
+    print("ERROR: Column field missing in rules file.")
+    sys.exit(1)
+
+EXPECTED_COLUMNS = rules["column"].str.strip().tolist()
+
+if not EXPECTED_COLUMNS:
+    print("ERROR: No validation columns found.")
+    sys.exit(1)
+
+print("Validation rules loaded:", len(EXPECTED_COLUMNS))
+
 
 # ==========================================
 # 4. DATE VALIDATION FUNCTION
@@ -75,16 +100,16 @@ DATE_FORMATS = [
 
 def parse_source_date(value):
 
-    value = str(value).strip()
+    text = str(value).strip()
 
-    if value == "":
+    if text == "":
         return None
 
     for date_format in DATE_FORMATS:
 
         try:
             return datetime.strptime(
-                value, date_format
+                text, date_format
             ).date()
 
         except ValueError:
@@ -107,11 +132,16 @@ def get_number(value):
     if pd.isna(number):
         return None
 
-    return float(number)
+    number = float(number)
+
+    if not pd.notna(number) or abs(number) == float("inf"):
+        return None
+
+    return number
 
 
 # ==========================================
-# 6. COLUMN VALIDATION FUNCTION
+# 6. COLUMN VALUE VALIDATION
 # ==========================================
 
 def validate_value(column, value):
@@ -141,25 +171,26 @@ def validate_value(column, value):
         if text.lower() not in ALLOWED_TYPES:
             return "Invalid transaction type."
 
-    # Party code: blank is allowed
+    # Party code
     elif column == "PARTY_CODE":
         pass
 
-    # Party name: required in raw source
+    # Party name
     elif column == "PARTY_NAME":
 
         if text == "":
             return "Party name is missing."
 
-    # Mobile: blank allowed, otherwise ten digits
+    # Mobile number
     elif column == "MOBILE":
 
-        if text != "" and not re.fullmatch(
+        if text != "" and re.fullmatch(
             r"[0-9]{10}", text
-        ):
+        ) is None:
+
             return "Mobile number must contain 10 digits."
 
-    # Optional text columns
+    # Optional text fields
     elif column in ["VILLAGE", "MARKET", "REMARKS"]:
         pass
 
@@ -169,7 +200,7 @@ def validate_value(column, value):
         if text == "":
             return "Required value is missing."
 
-    # Numeric columns
+    # Numeric fields
     elif column in ["QTY", "RATE", "AMOUNT"]:
 
         number = get_number(text)
@@ -180,13 +211,13 @@ def validate_value(column, value):
         if number <= 0:
             return "Value must be greater than zero."
 
-    # Unit
+    # Quantity unit
     elif column == "UNIT":
 
         if text.lower() not in ALLOWED_UNITS:
             return "Invalid quantity unit."
 
-    # Payment date: blank remains missing
+    # Payment date
     elif column == "PAY_DATE":
 
         if text != "" and parse_source_date(text) is None:
@@ -224,7 +255,7 @@ def validate_value(column, value):
 
 
 # ==========================================
-# 7. FIND MONTHLY FILES
+# 7. VERIFY EXPECTED MONTHLY FILES
 # ==========================================
 
 if not RAW_DIR.exists():
@@ -232,14 +263,43 @@ if not RAW_DIR.exists():
     print("ERROR: data/raw folder not found.")
     sys.exit(1)
 
-csv_files = sorted(RAW_DIR.glob("*.csv"))
+available_files = {
+    file_path.name: file_path
+    for file_path in RAW_DIR.glob("*.csv")
+}
 
-if not csv_files:
+missing_files = [
+    name for name in EXPECTED_FILES
+    if name not in available_files
+]
 
-    print("ERROR: No CSV files found.")
-    sys.exit(1)
+unexpected_files = sorted(
+    set(available_files) - set(EXPECTED_FILES)
+)
 
+# Process expected files only
+csv_files = [
+    available_files[name]
+    for name in EXPECTED_FILES
+    if name in available_files
+]
+
+print("\nExpected monthly files:", len(EXPECTED_FILES))
 print("Monthly files found:", len(csv_files))
+
+if missing_files:
+
+    print("\nMISSING MONTHLY FILES:")
+
+    for name in missing_files:
+        print("MISSING:", name)
+
+if unexpected_files:
+
+    print("\nUNEXPECTED FILES:")
+
+    for name in unexpected_files:
+        print("UNEXPECTED:", name)
 
 
 # ==========================================
@@ -249,7 +309,32 @@ print("Monthly files found:", len(csv_files))
 validation_report = []
 loaded_frames = []
 
-any_failure = False
+any_failure = bool(missing_files or unexpected_files)
+
+# Record missing files
+for name in missing_files:
+
+    validation_report.append({
+        "source_file": name,
+        "column": "FILE_PRESENCE",
+        "status": "FAIL",
+        "invalid_count": "",
+        "invalid_source_rows": "",
+        "reason": "Expected monthly source file is missing."
+    })
+
+# Record unexpected files
+for name in unexpected_files:
+
+    validation_report.append({
+        "source_file": name,
+        "column": "FILE_PRESENCE",
+        "status": "FAIL",
+        "invalid_count": "",
+        "invalid_source_rows": "",
+        "reason": "Unexpected CSV file found in raw folder."
+    })
+
 
 for file_path in csv_files:
 
@@ -285,7 +370,7 @@ for file_path in csv_files:
     print("Rows:", len(df))
     print("Columns:", len(df.columns))
 
-    # Check file structure
+    # Schema check
     if list(df.columns) == EXPECTED_COLUMNS:
 
         print("Schema check: PASSED")
@@ -305,7 +390,7 @@ for file_path in csv_files:
 
         any_failure = True
 
-    # Keep source file and row number for reports
+    # Store source information
     tagged_df = df.copy()
 
     tagged_df["_SOURCE_FILE"] = file_path.name
@@ -313,7 +398,7 @@ for file_path in csv_files:
 
     loaded_frames.append(tagged_df)
 
-    # Validate each expected column
+    # Validate each column
     for column in EXPECTED_COLUMNS:
 
         if column not in df.columns:
@@ -346,7 +431,6 @@ for file_path in csv_files:
                 invalid_rows.append(row_number)
                 reasons.append(reason)
 
-        # Print result without printing actual cell values
         if invalid_rows:
 
             print(
@@ -382,10 +466,15 @@ for file_path in csv_files:
 
 
 # ==========================================
-# 9. FIND EXACT DUPLICATES AND TEST ROWS
+# 9. IDENTIFY EXACT DUPLICATES
 # ==========================================
 
 issue_rows = []
+
+exact_duplicate_affected_count = 0
+exact_duplicate_extra_copies = 0
+repeated_txn_no_count = 0
+test_demo_count = 0
 
 if loaded_frames:
 
@@ -399,21 +488,58 @@ if loaded_frames:
         if column in all_data.columns
     ]
 
-    # Exact duplicates across all source columns
-    exact_duplicate_mask = all_data[
-        source_columns
-    ].duplicated(keep=False)
+    if source_columns:
 
-    for index in all_data.index[exact_duplicate_mask]:
+        # All rows belonging to duplicate groups
+        affected_mask = all_data[
+            source_columns
+        ].duplicated(keep=False)
 
-        issue_rows.append({
-            "source_file": all_data.at[index, "_SOURCE_FILE"],
-            "source_row_number": all_data.at[index, "_SOURCE_ROW"],
-            "issue_type": "EXACT_DUPLICATE",
-            "reason": "Exact match across all source columns. Review before setting aside."
-        })
+        # Later copies only; first occurrence is retained
+        extra_copy_mask = all_data[
+            source_columns
+        ].duplicated(keep="first")
 
-    # Repeated transaction numbers are separately reported
+        exact_duplicate_affected_count = int(
+            affected_mask.sum()
+        )
+
+        exact_duplicate_extra_copies = int(
+            extra_copy_mask.sum()
+        )
+
+        for index in all_data.index[affected_mask]:
+
+            if extra_copy_mask.loc[index]:
+
+                issue_type = "EXACT_DUPLICATE_COPY_TO_SET_ASIDE"
+
+                reason = (
+                    "Later exact duplicate copy. "
+                    "Keep first occurrence and set this copy aside."
+                )
+
+            else:
+
+                issue_type = "EXACT_DUPLICATE_KEEP_FIRST"
+
+                reason = (
+                    "First occurrence of exact duplicate group. "
+                    "Keep this row; review later copies."
+                )
+
+            issue_rows.append({
+                "source_file": all_data.at[index, "_SOURCE_FILE"],
+                "source_row_number": all_data.at[index, "_SOURCE_ROW"],
+                "issue_type": issue_type,
+                "reason": reason
+            })
+
+
+    # ==========================================
+    # 10. REPEATED TRANSACTION NUMBERS
+    # ==========================================
+
     if "TXN_NO" in all_data.columns:
 
         transaction_numbers = (
@@ -427,40 +553,56 @@ if loaded_frames:
             & transaction_numbers.duplicated(keep=False)
         )
 
+        repeated_txn_no_count = int(
+            repeated_mask.sum()
+        )
+
         for index in all_data.index[repeated_mask]:
 
             issue_rows.append({
                 "source_file": all_data.at[index, "_SOURCE_FILE"],
                 "source_row_number": all_data.at[index, "_SOURCE_ROW"],
                 "issue_type": "REPEATED_TXN_NO_REVIEW",
-                "reason": "Transaction number occurs more than once. Not automatically an exact duplicate."
+                "reason": (
+                    "Transaction number occurs more than once. "
+                    "Not automatically an exact duplicate."
+                )
             })
 
-    # Identify explicit TEST markers without printing field values
-    test_mask = all_data[source_columns].apply(
-        lambda column: column.astype(str).str.contains(
-            r"\btest\b",
-            case=False,
-            regex=True,
-            na=False
-        )
-    ).any(axis=1)
 
-    for index in all_data.index[test_mask]:
+    # ==========================================
+    # 11. DETECT TEST AND DEMO ROWS
+    # ==========================================
 
-        issue_rows.append({
-            "source_file": all_data.at[index, "_SOURCE_FILE"],
-            "source_row_number": all_data.at[index, "_SOURCE_ROW"],
-            "issue_type": "TEST_ROW",
-            "reason": "Explicit TEST marker found in this row."
-        })
+    if source_columns:
+
+        test_demo_mask = all_data[source_columns].apply(
+            lambda column: column.astype(str).str.contains(
+                TEST_DEMO_PATTERN,
+                na=False
+            )
+        ).any(axis=1)
+
+        test_demo_count = int(test_demo_mask.sum())
+
+        for index in all_data.index[test_demo_mask]:
+
+            issue_rows.append({
+                "source_file": all_data.at[index, "_SOURCE_FILE"],
+                "source_row_number": all_data.at[index, "_SOURCE_ROW"],
+                "issue_type": "TEST_OR_DEMO_ROW",
+                "reason": "Explicit TEST or DEMO marker found in this row."
+            })
 
 
 # ==========================================
-# 10. SAVE VALIDATION REPORTS
+# 12. SAVE REPORTS
 # ==========================================
 
-REPORT_DIR.mkdir(exist_ok=True)
+REPORT_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
 
 validation_report_path = (
     REPORT_DIR / "validation_results.csv"
@@ -470,7 +612,7 @@ duplicate_report_path = (
     REPORT_DIR / "duplicate_test_rows.csv"
 )
 
-# Save column validation results
+# Save validation results
 pd.DataFrame(validation_report).to_csv(
     validation_report_path,
     index=False
@@ -494,7 +636,7 @@ pd.DataFrame(
 
 
 # ==========================================
-# 11. FINAL SUMMARY
+# 13. FINAL SUMMARY
 # ==========================================
 
 print("\n" + "=" * 55)
@@ -504,20 +646,32 @@ print("=" * 55)
 print("Validation report:", validation_report_path)
 print("Duplicate/test report:", duplicate_report_path)
 
-issue_counts = pd.Series(
-    [row["issue_type"] for row in issue_rows]
-).value_counts()
+print("\nMONTHLY FILE CHECK")
+print("Expected files:", len(EXPECTED_FILES))
+print("Files found:", len(csv_files))
+print("Missing files:", len(missing_files))
+print("Unexpected files:", len(unexpected_files))
 
-for issue_type in [
-    "EXACT_DUPLICATE",
-    "REPEATED_TXN_NO_REVIEW",
-    "TEST_ROW"
-]:
+print("\nDUPLICATE AND TEST SUMMARY")
+print(
+    "Exact duplicate rows affected:",
+    exact_duplicate_affected_count
+)
 
-    print(
-        f"{issue_type}: "
-        f"{int(issue_counts.get(issue_type, 0))}"
-    )
+print(
+    "Exact duplicate extra copies to set aside:",
+    exact_duplicate_extra_copies
+)
+
+print(
+    "Repeated transaction-number rows:",
+    repeated_txn_no_count
+)
+
+print(
+    "TEST/DEMO rows:",
+    test_demo_count
+)
 
 if any_failure:
 
@@ -525,7 +679,7 @@ if any_failure:
 
     print(
         "Review validation_results.csv "
-        "before continuing downstream processing."
+        "before downstream processing."
     )
 
     sys.exit(1)
@@ -534,4 +688,4 @@ else:
 
     print("\nVALIDATION PASSED.")
 
-    print("All column checks passed for every loaded file.")
+    print("All expected files and column checks passed.")
