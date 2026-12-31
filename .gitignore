@@ -10,3 +10,9 @@ __pycache__/
 
 # Generated files
 *.log
+
+# Confidential client raw data
+/data/
+
+# Original client archive
+/PGA_gul_patti_Dec25_Nov26.zip
