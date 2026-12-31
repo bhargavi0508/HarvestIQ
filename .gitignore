@@ -1,18 +1,37 @@
 # Python virtual environment
 .venv/
+venv/
 
 # Python cache files
 __pycache__/
 *.pyc
+*.pyo
 
 # Environment secrets
 .env
+.env.*
 
-# Generated files
+# Generated log files
 *.log
 
 # Confidential client raw data
 /data/
+data/raw/
 
 # Original client archive
 /PGA_gul_patti_Dec25_Nov26.zip
+
+# Local database files
+*.duckdb
+*.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# VS Code workspace settings
+.vscode/
