@@ -15,9 +15,10 @@ __pycache__/
 *.log
 
 # Confidential client raw data
-/data/raw/
+/data/
+data/raw/
 
-# Original client ZIP archive
+# Original client archive
 /PGA_gul_patti_Dec25_Nov26.zip
 
 # Local database files
@@ -32,5 +33,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# VS Code local workspace settings
+# VS Code workspace settings
 .vscode/

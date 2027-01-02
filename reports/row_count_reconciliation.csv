@@ -1,0 +1,14 @@
+source_file,expected_rows,actual_rows,difference,status,reason
+PGA_gul_2025_12.csv,580,580,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_01.csv,594,594,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_02.csv,604,604,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_03.csv,442,442,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_04.csv,327,327,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_05.csv,249,249,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_06.csv,126,126,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_07.csv,116,116,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_08.csv,128,128,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_09.csv,241,241,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_10.csv,323,323,0,MATCHED,Monthly row count matches baseline.
+PGA_gul_2026_11.csv,524,524,0,MATCHED,Monthly row count matches baseline.
+TOTAL,4254,4254,0,MATCHED,Overall monthly reconciliation result.
