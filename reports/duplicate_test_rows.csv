@@ -1,104 +1,104 @@
 source_file,source_row_number,issue_type,reason
-PGA_gul_2025_12.csv,20,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,47,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,127,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,151,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,152,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,181,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,232,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,284,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,350,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,420,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,461,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2025_12.csv,522,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,2,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,116,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,142,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,188,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,293,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,414,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,432,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,448,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,450,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,493,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,498,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_01.csv,524,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_02.csv,164,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_02.csv,170,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_02.csv,231,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_02.csv,232,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_02.csv,296,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_02.csv,322,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_02.csv,382,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_02.csv,508,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_03.csv,7,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_03.csv,19,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_03.csv,156,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_03.csv,257,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_03.csv,295,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_03.csv,324,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_03.csv,351,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_03.csv,443,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,37,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,159,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,167,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,177,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,203,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,211,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,217,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,250,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,304,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_04.csv,311,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,5,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,24,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,28,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,54,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,72,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,121,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,123,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,147,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,167,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,178,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,201,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_05.csv,202,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_06.csv,6,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_06.csv,13,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_06.csv,15,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_06.csv,47,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_06.csv,76,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_06.csv,120,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_06.csv,122,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,3,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,23,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,36,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,48,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,58,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,70,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,80,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,90,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,93,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,99,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_07.csv,100,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_08.csv,30,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_08.csv,44,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_08.csv,49,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_08.csv,81,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_09.csv,51,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_09.csv,166,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_09.csv,175,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_09.csv,234,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_10.csv,87,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_10.csv,88,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_10.csv,102,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_10.csv,218,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_10.csv,286,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_10.csv,324,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_11.csv,71,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_11.csv,134,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_11.csv,270,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_11.csv,335,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_11.csv,408,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
-PGA_gul_2026_11.csv,498,EXACT_DUPLICATE,Exact match across all source columns. Review before setting aside.
+PGA_gul_2025_12.csv,20,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2025_12.csv,47,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2025_12.csv,127,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2025_12.csv,151,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2025_12.csv,152,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2025_12.csv,181,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2025_12.csv,232,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2025_12.csv,284,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2025_12.csv,350,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2025_12.csv,420,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2025_12.csv,461,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2025_12.csv,522,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_01.csv,2,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_01.csv,116,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_01.csv,142,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_01.csv,188,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_01.csv,293,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_01.csv,414,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_01.csv,432,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_01.csv,448,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_01.csv,450,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_01.csv,493,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_01.csv,498,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_01.csv,524,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_02.csv,164,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_02.csv,170,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_02.csv,231,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_02.csv,232,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_02.csv,296,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_02.csv,322,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_02.csv,382,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_02.csv,508,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_03.csv,7,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_03.csv,19,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_03.csv,156,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_03.csv,257,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_03.csv,295,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_03.csv,324,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_03.csv,351,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_03.csv,443,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_04.csv,37,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_04.csv,159,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_04.csv,167,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_04.csv,177,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_04.csv,203,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_04.csv,211,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_04.csv,217,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_04.csv,250,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_04.csv,304,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_04.csv,311,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_05.csv,5,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_05.csv,24,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_05.csv,28,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_05.csv,54,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_05.csv,72,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_05.csv,121,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_05.csv,123,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_05.csv,147,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_05.csv,167,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_05.csv,178,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_05.csv,201,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_05.csv,202,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_06.csv,6,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_06.csv,13,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_06.csv,15,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_06.csv,47,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_06.csv,76,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_06.csv,120,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_06.csv,122,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_07.csv,3,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_07.csv,23,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_07.csv,36,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_07.csv,48,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_07.csv,58,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_07.csv,70,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_07.csv,80,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_07.csv,90,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_07.csv,93,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_07.csv,99,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_07.csv,100,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_08.csv,30,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_08.csv,44,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_08.csv,49,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_08.csv,81,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_09.csv,51,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_09.csv,166,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_09.csv,175,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_09.csv,234,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_10.csv,87,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_10.csv,88,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_10.csv,102,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_10.csv,218,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_10.csv,286,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_10.csv,324,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_11.csv,71,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_11.csv,134,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_11.csv,270,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_11.csv,335,EXACT_DUPLICATE_KEEP_FIRST,First occurrence of exact duplicate group. Keep this row; review later copies.
+PGA_gul_2026_11.csv,408,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
+PGA_gul_2026_11.csv,498,EXACT_DUPLICATE_COPY_TO_SET_ASIDE,Later exact duplicate copy. Keep first occurrence and set this copy aside.
 PGA_gul_2025_12.csv,20,REPEATED_TXN_NO_REVIEW,Transaction number occurs more than once. Not automatically an exact duplicate.
 PGA_gul_2025_12.csv,47,REPEATED_TXN_NO_REVIEW,Transaction number occurs more than once. Not automatically an exact duplicate.
 PGA_gul_2025_12.csv,127,REPEATED_TXN_NO_REVIEW,Transaction number occurs more than once. Not automatically an exact duplicate.
@@ -225,12 +225,16 @@ PGA_gul_2026_11.csv,331,REPEATED_TXN_NO_REVIEW,Transaction number occurs more th
 PGA_gul_2026_11.csv,335,REPEATED_TXN_NO_REVIEW,Transaction number occurs more than once. Not automatically an exact duplicate.
 PGA_gul_2026_11.csv,408,REPEATED_TXN_NO_REVIEW,Transaction number occurs more than once. Not automatically an exact duplicate.
 PGA_gul_2026_11.csv,498,REPEATED_TXN_NO_REVIEW,Transaction number occurs more than once. Not automatically an exact duplicate.
-PGA_gul_2026_01.csv,13,TEST_ROW,Explicit TEST marker found in this row.
-PGA_gul_2026_01.csv,159,TEST_ROW,Explicit TEST marker found in this row.
-PGA_gul_2026_04.csv,183,TEST_ROW,Explicit TEST marker found in this row.
-PGA_gul_2026_05.csv,95,TEST_ROW,Explicit TEST marker found in this row.
-PGA_gul_2026_06.csv,41,TEST_ROW,Explicit TEST marker found in this row.
-PGA_gul_2026_07.csv,11,TEST_ROW,Explicit TEST marker found in this row.
-PGA_gul_2026_08.csv,106,TEST_ROW,Explicit TEST marker found in this row.
-PGA_gul_2026_08.csv,122,TEST_ROW,Explicit TEST marker found in this row.
-PGA_gul_2026_10.csv,183,TEST_ROW,Explicit TEST marker found in this row.
+PGA_gul_2026_01.csv,13,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_01.csv,159,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_01.csv,314,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_02.csv,480,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_04.csv,183,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_05.csv,95,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_06.csv,41,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_07.csv,11,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_08.csv,106,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_08.csv,122,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_10.csv,183,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_11.csv,173,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
+PGA_gul_2026_11.csv,331,TEST_OR_DEMO_ROW,Explicit TEST or DEMO marker found in this row.
